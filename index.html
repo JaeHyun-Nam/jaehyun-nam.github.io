@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jae Hyun Nam | Northwestern University, University of Minnesota (UMN)</title>
-<meta name="claude:search" content="Personal academic website of Jae Hyun Nam, a plasma researcher. One page with a photo, a short bio, four research areas, publications with DOI links, awards and contact links. White page with a wide photograph of a violet plasma touching a liquid. Also called a homepage or portfolio.">
+<meta name="claude:search" content="Personal academic website of Jae Hyun Nam, a plasma researcher. One page with a photo, a short bio, a loop diagram of metal recovery and reuse, four research areas, each with figures from papers, publications with DOI links, awards and contact links. White page with a wide photograph of a violet plasma touching a liquid. Also called a homepage or portfolio.">
 <meta name="description" content="Jae Hyun Nam is a postdoctoral scholar at Northwestern University with a Ph.D. in Mechanical Engineering from the University of Minnesota (UMN), working on low-temperature plasma, plasma-liquid interfaces and in situ plasma TEM.">
 <link rel="canonical" href="https://jaehyun-nam.github.io/">
 <meta property="og:type" content="profile"><meta property="og:title" content="Jae Hyun Nam"><meta property="og:description" content="Postdoctoral scholar at Northwestern University. Ph.D., University of Minnesota (UMN). Non-thermal plasma research."><meta property="og:url" content="https://jaehyun-nam.github.io/"><meta property="og:image" content="https://jaehyun-nam.github.io/plasma.jpg">
@@ -29,6 +29,17 @@ header{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:32px 56px;alig
 h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
 h2{font-size:28px;line-height:1.15;margin:0 0 24px;letter-spacing:-.01em}
 .theme{font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.02em;margin-bottom:28px;text-wrap:balance}
+.circ{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 48px;align-items:center;margin-bottom:44px}
+.loop{--ox:light-dark(#b84a00,#ff9d5c);--red1:light-dark(#1f5fae,#7db4f5);display:block;width:100%;max-width:560px;margin-inline:auto}
+@media(max-width:820px){.circ{grid-template-columns:1fr}}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+.figs figure:first-child,.figs .full{grid-column:1/-1}
+@media(max-width:560px){.figs{grid-template-columns:1fr}}
+figure{margin:0}
+.pic{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px}
+.pic img{display:block;width:100%;height:auto}
+.figs figure+figure:not(.full) img{aspect-ratio:5/2;object-fit:contain}
+figcaption{font-size:14px;line-height:1.5;color:var(--soft);margin-top:8px}
 .sub{font-size:22px;font-weight:600;color:var(--soft);margin-bottom:20px}
 h3{font-size:20px;line-height:1.3;margin:0 0 8px}
 p{margin:0 0 12px;max-width:66ch}
@@ -37,9 +48,11 @@ p{margin:0 0 12px;max-width:66ch}
 .links>*{border:1.5px solid var(--ink);border-radius:6px;padding:8px 16px;font-size:16px;font-weight:600;color:var(--ink);text-decoration:none}
 .links a:hover{background:var(--ink);color:var(--bg)}
 .photo{width:200px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:46% 50%;border-radius:6px;background:var(--slot);display:grid;place-items:center;color:var(--soft)}
-.art{display:block;width:100%;height:clamp(320px,40.75vw,640px)}
+.art{display:block;width:100%;height:clamp(320px,40.75vw,782px)}
+.narrow{display:none}
+@media(max-width:1000px){.wide{display:none}.narrow{display:block;width:calc(100% - 32px);max-width:520px;margin:16px auto 0}}
 section{padding-block:clamp(40px,6vw,68px) 0}
-.areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 48px;border-top:1px solid var(--line);padding:32px 0}
 .areas p{margin:0}
 ol,ul{list-style:none;margin:0;padding:0}
 li{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 16px}
@@ -49,7 +62,8 @@ li small{display:block;font-size:15px;color:var(--soft);margin-top:4px}
 li small strong{color:var(--ink)}
 footer{margin-top:64px;padding-block:32px 44px;background:#121a2b;color:#e9edf6}
 footer a{color:#f5a5e6}footer p{margin:0}
-@media(max-width:680px){header{grid-template-columns:1fr;padding-top:12px}.photo{width:168px;order:-1}.areas{grid-template-columns:1fr;gap:28px}li{grid-template-columns:1fr}}
+@media(max-width:680px){header{grid-template-columns:1fr;padding-top:12px}.photo{width:168px;order:-1}li{grid-template-columns:1fr}}
+@media(max-width:820px){article{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -58,28 +72,75 @@ footer a{color:#f5a5e6}footer p{margin:0}
 <div>
 <h1>Jae Hyun Nam</h1>
 <p class="role">Postdoctoral Scholar, Department of Chemistry, Northwestern University</p>
-<p>I study how low-temperature plasmas drive chemistry at liquid and solid surfaces, using experiments, reaction-transport models and electron microscopy that watches the plasma at work.</p>
-<p>I work with Prof. Dayne Swearer at Northwestern. I received my Ph.D. in Mechanical Engineering from the University of Minnesota (UMN), advised by Prof. Peter Bruggeman, and my B.S. and M.S. from Yonsei University.</p>
+<p>Studying how low-temperature plasmas drive chemistry at liquid and solid surfaces, using experiments, reaction-transport models and electron microscopy that watches the plasma at work.</p>
+<p>Working with Prof. Dayne Swearer at Northwestern. Ph.D. in Mechanical Engineering from the University of Minnesota (UMN), advised by Prof. Peter Bruggeman. B.S. and M.S. from Yonsei University.</p>
 <div class="links"><a href="cv.pdf">CV (PDF)</a><a href="https://scholar.google.com/citations?user=7yNdxbUAAAAJ&amp;hl=en">Google Scholar</a><a href="https://www.linkedin.com/in/jae-hyun-jae-nam-616a34210/">LinkedIn</a></div>
 </div>
 <img class="photo" src="profile.jpg" width="200" height="250" alt="Portrait of Jae Hyun Nam">
 </header>
 
-<svg class="art" viewBox="0 0 1200 489" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photograph of a non-thermal plasma touching a liquid surface, with the plasma, interface and liquid labeled">
+<svg class="art" viewBox="0 0 1200 489" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photograph of a non-thermal plasma touching a liquid surface, with the plasma, interface and liquid labeled. A close-up diagram shows electrons and VUV light driving reduction, OH and hydrogen peroxide moving between gas and liquid, and ions driving oxidation">
+<symbol id="zoom" viewBox="0 0 440 410"><defs><marker id="z1f5fae" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0l10 5L0 10z" fill="#1f5fae"/></marker><marker id="z3f4a61" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0l10 5L0 10z" fill="#3f4a61"/></marker><marker id="zb84a00" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0l10 5L0 10z" fill="#b84a00"/></marker><clipPath id="zc"><rect width="440" height="410" rx="12"/></clipPath></defs>
+<g clip-path="url(#zc)"><path fill="#f3e4fb" d="M0 0h440v200H0z"/><path fill="#d5eafa" d="M0 178q55-10 110 0t110 0 110 0 110 0v232H0z"/><path fill="none" stroke="#a044c4" stroke-width="3" d="M0 178q55-10 110 0t110 0 110 0 110 0"/></g>
+<g fill="none" stroke-width="3"><path d="M52 112V212" stroke="#1f5fae" marker-end="url(#z1f5fae)"/><path d="M108 112V212" stroke="#1f5fae" marker-end="url(#z1f5fae)"/><path d="M220 116V208" stroke="#3f4a61" marker-end="url(#z3f4a61)" marker-start="url(#z3f4a61)"/><path d="M362 112V212" stroke="#b84a00" marker-end="url(#zb84a00)"/><path d="M80 250V300" stroke="#1f5fae" marker-end="url(#z1f5fae)"/><path d="M220 250V300" stroke="#3f4a61" marker-end="url(#z3f4a61)"/><path d="M362 250V300" stroke="#b84a00" marker-end="url(#zb84a00)"/></g>
+<g font-family="Libre Franklin,Helvetica,Arial,sans-serif"><text x="14" y="26" fill="#7a2a9c" text-anchor="start" font-weight="600" font-size="16"><tspan>Plasma</tspan></text><text x="14" y="398" fill="#1b6a96" text-anchor="start" font-weight="600" font-size="16"><tspan>Liquid</tspan></text>
+<text x="80" y="62" fill="#1f5fae" text-anchor="middle" font-weight="700" font-size="21"><tspan>Reduction</tspan></text><text x="220" y="62" fill="#3f4a61" text-anchor="middle" font-weight="700" font-size="21"><tspan>Transport</tspan></text><text x="362" y="62" fill="#b84a00" text-anchor="middle" font-weight="700" font-size="21"><tspan>Oxidation</tspan></text>
+<text x="52" y="100" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>e</tspan><tspan dy="-8" font-size="14">-</tspan></text><text x="108" y="100" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>VUV</tspan></text><text x="220" y="100" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>•OH, H</tspan><tspan dy="5" font-size="14">2</tspan><tspan dy="-5">O</tspan><tspan dy="5" font-size="14">2</tspan></text><text x="362" y="100" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>Ion</tspan><tspan dy="-8" font-size="14">+</tspan></text>
+<text x="80" y="238" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>e</tspan><tspan dy="-8" font-size="14">-</tspan><tspan dy="13" dx="-7" font-size="14">aq</tspan><tspan dy="-5" dx="3">, H•</tspan></text><text x="220" y="238" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>•OH, H</tspan><tspan dy="5" font-size="14">2</tspan><tspan dy="-5">O</tspan><tspan dy="5" font-size="14">2</tspan></text><text x="362" y="238" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>•OH</tspan></text>
+<text x="80" y="326" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>M</tspan><tspan dy="-8" font-size="14">n+</tspan><tspan dy="8"> → M</tspan></text><text x="220" y="326" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>Diffusion</tspan></text><text x="220" y="349" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>into the bulk</tspan></text><text x="362" y="326" fill="#1b2236" text-anchor="middle" font-weight="600" font-size="20"><tspan>M → M</tspan><tspan dy="-8" font-size="14">n+</tspan></text>
+<text x="80" y="352" fill="#3f4a61" text-anchor="middle" font-weight="400" font-size="16"><tspan>metal forms</tspan></text><text x="362" y="352" fill="#3f4a61" text-anchor="middle" font-weight="400" font-size="16"><tspan>metal dissolves</tspan></text></g></symbol>
 <image href="plasma.jpg" width="1200" height="489" preserveAspectRatio="none"/>
 <g fill="none" stroke="#fff" stroke-width="2"><path d="M440 228h140"/><path d="M462 282h84l32 13"/></g>
 <g fill="#fff" font-family="Libre Franklin,Helvetica,Arial,sans-serif" font-size="23" font-weight="600">
 <text x="432" y="236" text-anchor="end">Plasma</text><text x="454" y="290" text-anchor="end">Interface</text><text x="600" y="452" text-anchor="middle" fill="#121a2b">Liquid</text></g>
+<g class="wide"><path d="M632 290L732 52M632 302L732 440" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><rect x="728" y="38" width="444" height="414" rx="14" fill="#fff"/><use href="#zoom" x="730" y="40" width="440" height="410"/></g>
 </svg>
+<svg class="narrow" viewBox="0 0 440 410" role="img" aria-label="Close-up diagram of the plasma-liquid interface showing reduction, transport and oxidation"><use href="#zoom" width="440" height="410"/></svg>
 
 <section id="research">
-<h2 class="theme">Non-thermal plasma: electrified material circularity</h2>
+<div class="circ"><div><h2 class="theme">Non-thermal plasma: electrified material circularity</h2>
+<p>This research uses non-thermal plasma to pursue electrified material circularity.</p>
+<p>Electrified material circularity keeps metals in a closed loop of making, using and recovering, driven by electricity instead of heat and added reagents. Plasma can drive both directions. One polarity reduces metal ions into a new catalyst, and the other oxidizes a spent catalyst back into ions.</p></div>
+<svg class="loop" viewBox="24 30 600 590" role="img" aria-label="Material circularity loop. A new catalyst is used and becomes a spent catalyst. Plasma oxidation recovers its metal as ions. Plasma reduction makes the ions into a new catalyst.">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5L0 10z" fill="var(--ink)"/></marker><marker id="ao" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5L0 10z" fill="var(--ox)"/></marker><marker id="ab" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0l10 5L0 10z" fill="var(--red1)"/></marker>
+<linearGradient id="pl" x2="0" y2="1"><stop stop-color="#b79be8"/><stop offset="1" stop-color="#d9a8ee"/></linearGradient></defs>
+<g fill="none" stroke-width="5" stroke-linecap="round"><path d="M416 129A205 205 0 0 1 501 214" stroke="var(--ox)" marker-end="url(#ao)"/><path d="M501 406A205 205 0 0 1 422 488" stroke="var(--red1)" marker-end="url(#ab)"/><path d="M217 488A205 205 0 0 1 217 132" stroke="var(--ink)" marker-end="url(#ak)"/></g>
+<g stroke="#2a3245" stroke-width="1.6"><path d="M313 63Q314 68 315 74Q315 80 310 83Q304 85 298 88Q293 91 289 86Q285 81 279 78Q272 75 274 68Q276 62 277 55Q279 48 286 48Q293 48 299 47Q306 47 309 52Q312 58 313 63z" fill="#c9ced8" stroke-linejoin="round"/><circle cx="292" cy="62" r="2.2" fill="#3a4256" stroke="none"/><circle cx="289" cy="63" r="2.2" fill="#3a4256" stroke="none"/><path d="M360 61Q363 66 364 73Q364 80 357 83Q351 85 344 88Q338 92 334 86Q331 79 325 76Q319 73 321 67Q323 60 324 53Q325 46 332 46Q339 45 346 43Q353 42 355 49Q356 57 360 61z" fill="#c9ced8" stroke-linejoin="round"/><circle cx="344" cy="69" r="2.2" fill="#3a4256" stroke="none"/><circle cx="342" cy="60" r="2.2" fill="#3a4256" stroke="none"/><path d="M295 91Q297 96 297 102Q297 108 292 112Q287 115 280 119Q274 123 270 117Q265 111 260 107Q255 103 256 96Q258 90 260 83Q261 77 268 76Q275 75 282 73Q289 72 292 79Q294 86 295 91z" fill="#e23b32" stroke-linejoin="round"/><circle cx="276" cy="98" r="2.2" fill="#3a4256" stroke="none"/><circle cx="277" cy="90" r="2.2" fill="#3a4256" stroke="none"/><path d="M380 87Q382 92 384 99Q386 106 379 107Q371 107 366 111Q361 115 356 111Q351 107 346 103Q341 99 343 93Q346 87 347 80Q348 73 355 74Q361 74 368 70Q375 67 377 75Q379 83 380 87z" fill="#e23b32" stroke-linejoin="round"/><circle cx="362" cy="87" r="2.2" fill="#3a4256" stroke="none"/><circle cx="366" cy="88" r="2.2" fill="#3a4256" stroke="none"/><path d="M337 87Q338 92 340 99Q342 106 335 107Q328 108 322 113Q316 117 311 112Q306 108 302 103Q298 98 301 93Q304 87 304 81Q305 74 311 73Q317 72 324 70Q331 69 333 76Q335 82 337 87z" fill="#c9ced8" stroke-linejoin="round"/><circle cx="317" cy="86" r="2.2" fill="#3a4256" stroke="none"/><circle cx="319" cy="84" r="2.2" fill="#3a4256" stroke="none"/><path d="M317 114Q318 120 319 127Q321 135 314 137Q307 139 301 143Q294 146 289 141Q284 136 280 131Q276 126 279 121Q281 115 280 107Q280 99 288 100Q295 100 302 99Q308 98 312 103Q316 109 317 114z" fill="#c9ced8" stroke-linejoin="round"/><circle cx="300" cy="126" r="2.2" fill="#3a4256" stroke="none"/><circle cx="294" cy="114" r="2.2" fill="#3a4256" stroke="none"/><path d="M361 115Q363 120 363 126Q364 133 358 135Q352 137 346 142Q340 147 336 140Q332 134 327 130Q322 126 325 121Q328 115 328 109Q329 102 335 101Q341 100 348 99Q354 98 357 104Q359 110 361 115z" fill="#c9ced8" stroke-linejoin="round"/><circle cx="337" cy="129" r="2.2" fill="#3a4256" stroke="none"/><circle cx="343" cy="115" r="2.2" fill="#3a4256" stroke="none"/></g><circle cx="503" cy="274" r="13" fill="#e23b32" stroke="#2a3245" stroke-width="1.6"/><circle cx="545" cy="286" r="13" fill="#e23b32" stroke="#2a3245" stroke-width="1.6"/><circle cx="499" cy="318" r="13" fill="#e23b32" stroke="#2a3245" stroke-width="1.6"/><circle cx="541" cy="324" r="13" fill="#e23b32" stroke="#2a3245" stroke-width="1.6"/><g stroke="#2a3245" stroke-width="1.6"><circle cx="296" cy="488" r="22" fill="#c9ced8"/><circle cx="289" cy="480" r="5" fill="#fff" fill-opacity=".55" stroke="none"/><circle cx="342" cy="486" r="22" fill="#c9ced8"/><circle cx="335" cy="478" r="5" fill="#fff" fill-opacity=".55" stroke="none"/><circle cx="278" cy="516" r="22" fill="#e23b32"/><circle cx="271" cy="508" r="5" fill="#fff" fill-opacity=".55" stroke="none"/><circle cx="364" cy="512" r="22" fill="#e23b32"/><circle cx="357" cy="504" r="5" fill="#fff" fill-opacity=".55" stroke="none"/><circle cx="320" cy="512" r="22" fill="#c9ced8"/><circle cx="313" cy="504" r="5" fill="#fff" fill-opacity=".55" stroke="none"/><circle cx="298" cy="540" r="22" fill="#c9ced8"/><circle cx="291" cy="532" r="5" fill="#fff" fill-opacity=".55" stroke="none"/><circle cx="344" cy="540" r="22" fill="#c9ced8"/><circle cx="337" cy="532" r="5" fill="#fff" fill-opacity=".55" stroke="none"/></g>
+<g transform="translate(0 14)"><path fill="url(#pl)" d="M288 214h64v44c0 32 24 52 78 62H210c54-10 78-30 78-62z"/>
+<path fill="#1f5fae" d="M200 320h120v62H200z"/><path fill="#c2540a" d="M320 320h120v62H320z"/>
+<path d="M320 214v106" stroke="#2a2050" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M296 250h15M329 250h15M336.500 242.500v15" stroke="#2a2050" stroke-width="3"/></g>
+<g fill="var(--ink)" font-family="Libre Franklin,Helvetica,Arial,sans-serif" font-size="25" font-weight="600">
+<text x="320" y="170" text-anchor="middle">Spent catalyst</text><text x="320" y="592" text-anchor="middle">New catalyst</text><text x="525" y="368" text-anchor="middle">Metal ions</text>
+<text x="103" y="318" text-anchor="end">Use</text><text x="320" y="218" text-anchor="middle" font-size="22">Plasma</text>
+<g fill="var(--ox)"><text x="478" y="136">Oxidize</text><text x="478" y="165" font-weight="400">to recover</text></g>
+<g fill="var(--red1)"><text x="478" y="472">Reduce</text><text x="478" y="501" font-weight="400">to make</text></g>
+<g fill="#fff" font-size="21" text-anchor="middle"><text x="260" y="372">Reducing</text><text x="380" y="372">Oxidizing</text></g></g>
+</svg></div>
 <p class="sub">Research areas</p>
 <div class="areas">
-<div><h3>Chemistry at the plasma-liquid interface</h3><p>A plasma above water acts like an electrode that never touches the solution. I measure and model which species it delivers. In a pulsed helium jet, switching the polarity changed H<sub>2</sub>O<sub>2</sub> in the liquid about tenfold.</p></div>
-<div><h3>Operando plasma electron microscopy</h3><p>With Hummingbird Scientific, I built a platform that runs an atmospheric-pressure plasma inside a transmission electron microscope. It showed hydrogen plasma reducing iron oxide nanoparticles at about 1 nm resolution. The platform is now commercial.</p></div>
-<div><h3>Nanoparticle synthesis without stabilizers</h3><p>Plasma can reduce metal ions with no added reducing agent. In a liquid aerosol, more than 70% of the gold precursor converted within about 10 ms, and pulsed plasma can tune the composition of Au-Ag particles.</p></div>
-<div><h3>Physics-based and data-driven models</h3><p>I build reaction-transport models that explain what an experiment cannot measure directly, from metal ions in a droplet to carbon soot in a reactive flow. I have also trained a neural network to recognize electron collision patterns.</p></div>
+<article><div><h3>Operando plasma electron microscopy</h3><p>A platform built with Hummingbird Scientific runs an atmospheric-pressure plasma inside a transmission electron microscope. It showed hydrogen plasma reducing iron oxide nanoparticles at about 1 nm resolution. The platform is now commercial.</p></div><div class="figs">
+<figure><a class="pic" href="tem-iron-oxide.jpg"><img src="tem-iron-oxide.jpg" width="1601" height="1288" loading="lazy" alt="Four live TEM frames of magnetite nanoparticles in hydrogen plasma, with elemental maps, lattice images and particle statistics before and after treatment"></a>
+<figcaption><a href="https://doi.org/10.1038/s41467-025-62639-4">Nature Communications 16, 7537 (2025), Fig. 2</a>. &copy; The Authors, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</figcaption></figure>
+<figure><a class="pic" href="tem-liquid-film.png"><img src="tem-liquid-film.png" width="1601" height="605" loading="lazy" alt="Schematic of plasma above a thin liquid film inside an electron microscope, with film thickness over time"></a>
+<figcaption><a href="https://doi.org/10.1021/acs.nanolett.6c03033">Nano Letters 26, 13843-13852 (2026), Fig. 1</a>. &copy; 2026 The Authors. Published by American Chemical Society.</figcaption></figure>
+<figure><a class="pic" href="plasma-tem-types.png"><img src="plasma-tem-types.png" width="1601" height="595" loading="lazy" alt="Three ways to combine a plasma with an electron microscope: remote, direct and closed cell"></a>
+<figcaption><a href="https://doi.org/10.1007/s11090-025-10608-6">Plasma Chemistry and Plasma Processing 46, 30 (2026), Fig. 2</a>. &copy; The Authors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>
+</div></article>
+<article><div><h3>Nanoparticle synthesis without stabilizers</h3><p>Plasma can reduce metal ions with no added reducing agent. In a liquid aerosol, more than 70% of the gold precursor converted within about 10 ms, and pulsed plasma can tune the composition of Au-Ag particles.</p></div><div class="figs">
+<figure><a class="pic" href="auag-structure.png"><img src="auag-structure.png" width="1601" height="815" loading="lazy" alt="Diagram of how solution pH sets the structure of gold-silver nanoparticles"></a>
+<figcaption><a href="https://doi.org/10.1021/acs.jpcc.5c05775">J. Phys. Chem. C 129, 18586-18599 (2025), Fig. 5</a>. Copyright &copy; 2025 American Chemical Society.</figcaption></figure>
+</div></article>
+<article><div><h3>Physics-based and data-driven models</h3><p>Reaction-transport models explain what an experiment cannot measure directly, from metal ions in a droplet to carbon soot in a reactive flow. A trained neural network recognizes electron collision patterns.</p></div><div class="figs">
+<figure><a class="pic" href="gold-growth.png"><img src="gold-growth.png" width="1601" height="923" loading="lazy" alt="Timeline of gold nanoparticle formation from ion reduction to surface growth"></a>
+<figcaption><a href="https://doi.org/10.1039/d4sc01192a">Chemical Science 15, 11643-11656 (2024), Fig. 9</a>. &copy; The Authors, <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a>.</figcaption></figure>
+<figure class="full"><a class="pic" href="collision-network.svg"><img src="collision-network.svg" width="1600" height="800" loading="lazy" alt="Diagram of a neural network that takes an electron collision cross section and classifies it as attachment, elastic, excitation or ionization"></a>
+<figcaption>Drawn for this site with schematic curves, based on <a href="https://doi.org/10.1016/j.physleta.2020.127005">Physics Letters A 387, 127005 (2021)</a>.</figcaption></figure>
+</div></article>
+<article><div><h3>Chemistry at the plasma-liquid interface</h3><p>A plasma above water acts like an electrode that never touches the solution. Experiments and models show which species it delivers. In a pulsed helium jet, switching the polarity changed H<sub>2</sub>O<sub>2</sub> in the liquid about tenfold.</p></div><div class="figs">
+<figure><a class="pic" href="h2o2-pathways.png"><img src="h2o2-pathways.png" width="1601" height="739" loading="lazy" alt="Diagram of the pathways that form hydrogen peroxide in the liquid for a liquid anode and a liquid cathode"></a>
+<figcaption><a href="https://doi.org/10.1088/1361-6595/ae50b4">Plasma Sources Science and Technology 35, 045004 (2026), Fig. 7</a>. &copy; The Authors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption></figure>
+</div></article>
 </div>
 </section>
 
