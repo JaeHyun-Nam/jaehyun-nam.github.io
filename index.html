@@ -50,7 +50,10 @@ p{margin:0 0 12px;max-width:66ch}
 .photo{width:200px;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:46% 50%;border-radius:6px;background:var(--slot);display:grid;place-items:center;color:var(--soft)}
 .art{display:block;width:100%;height:clamp(320px,40.75vw,782px)}
 .narrow{display:none}
-@media(max-width:1000px){.wide{display:none}.narrow{display:block;width:calc(100% - 32px);max-width:520px;margin:16px auto 0}}
+/* The clip sits on the photo in the units of its 1200 x 489 drawing, measured from the center because the photo is cropped on very wide screens. */
+.hero{position:relative}
+.clip{position:absolute;left:2.7%;top:50%;margin-top:-16.6%;width:23.4%;height:auto;aspect-ratio:5/6;object-fit:cover;box-sizing:border-box;border:2px solid #fff;border-radius:14px;cursor:pointer}
+@media(max-width:1000px){.wide{display:none}.narrow{display:block;width:calc(100% - 32px);max-width:520px;margin:16px auto 0}.clip{position:static;display:block;width:calc(100% - 32px);max-width:520px;aspect-ratio:1;margin:16px auto 0;border-color:var(--line)}}
 section{padding-block:clamp(40px,6vw,68px) 0}
 article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 48px;border-top:1px solid var(--line);padding:32px 0}
 .areas p{margin:0}
@@ -77,6 +80,7 @@ footer a{color:#f5a5e6}footer p{margin:0}
 <img class="photo" src="profile.jpg" width="200" height="250" alt="Portrait of Jae Hyun Nam">
 </header>
 
+<div class="hero">
 <svg class="art" viewBox="0 0 1200 489" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Photograph of a non-thermal plasma touching a liquid surface, with the plasma, interface and liquid labeled. A close-up diagram shows electrons and VUV light driving reduction, OH and hydrogen peroxide moving between gas and liquid, and ions driving oxidation">
 <symbol id="zoom" viewBox="0 0 440 410"><defs><marker id="z1f5fae" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0l10 5L0 10z" fill="#1f5fae"/></marker><marker id="z3f4a61" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0l10 5L0 10z" fill="#3f4a61"/></marker><marker id="zb84a00" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0l10 5L0 10z" fill="#b84a00"/></marker><clipPath id="zc"><rect width="440" height="410" rx="12"/></clipPath></defs>
 <g clip-path="url(#zc)"><path fill="#f3e4fb" d="M0 0h440v200H0z"/><path fill="#d5eafa" d="M0 178q55-10 110 0t110 0 110 0 110 0v232H0z"/><path fill="none" stroke="#a044c4" stroke-width="3" d="M0 178q55-10 110 0t110 0 110 0 110 0"/></g>
@@ -93,6 +97,8 @@ footer a{color:#f5a5e6}footer p{margin:0}
 <text x="432" y="236" text-anchor="end">Plasma</text><text x="454" y="290" text-anchor="end">Interface</text><text x="600" y="452" text-anchor="middle" fill="#121a2b">Liquid</text></g>
 <g class="wide"><path d="M632 290L732 52M632 302L732 440" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><rect x="728" y="38" width="444" height="414" rx="14" fill="#fff"/><use href="#zoom" x="730" y="40" width="440" height="410"/></g>
 </svg>
+<video class="clip" src="plasma-synthesis.mp4" poster="plasma-synthesis.jpg" width="720" height="864" autoplay muted loop playsinline aria-label="Video: a plasma touches a clear solution in a glass vial, and a purple color spreads downward as nanoparticles form"></video>
+</div>
 <svg class="narrow" viewBox="0 0 440 410" role="img" aria-label="Close-up diagram of the plasma-liquid interface showing reduction, transport and oxidation"><use href="#zoom" width="440" height="410"/></svg>
 
 <section id="research">
@@ -189,6 +195,14 @@ footer a{color:#f5a5e6}footer p{margin:0}
   if(!skip)document.write('<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=SGb8JiaxTwAdnzP55K2TTpH_5NGoZdqa08rNYlOmJgA&amp;cl=ffffff&amp;w=a"><\/script>');
 })();
 </script></div></footer>
+<script>
+// Click pauses or plays the clip. Visitors who ask for less motion get a still picture with controls.
+(function(){
+  var v=document.querySelector('.clip');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.autoplay=false;v.pause();v.controls=true;return}
+  v.addEventListener('click',function(){v.paused?v.play():v.pause()});
+})();
+</script>
 
 </body>
 </html>
