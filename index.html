@@ -173,7 +173,23 @@ footer a{color:#f5a5e6}footer p{margin:0}
 </section>
 
 <footer id="contact"><h2>Contact</h2><p><a href="mailto:jaehyun.nam@northwestern.edu">jaehyun.nam@northwestern.edu</a></p><p>Department of Chemistry, Northwestern University</p>
-<div hidden><script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=SGb8JiaxTwAdnzP55K2TTpH_5NGoZdqa08rNYlOmJgA&amp;cl=ffffff&amp;w=a"></script></div></footer>
+<div hidden><script>
+// Open the site once with ?me to stop counting this browser, ?me=off to count it again.
+(function(){
+  var q=new URLSearchParams(location.search).get('me'),skip=false;
+  try{
+    if(q==='off')localStorage.removeItem('skipVisits');else if(q!==null)localStorage.setItem('skipVisits','1');
+    skip=localStorage.getItem('skipVisits')==='1';
+  }catch(e){skip=q!==null&&q!=='off'}
+  if(q!==null)addEventListener('DOMContentLoaded',function(){
+    var p=document.createElement('p');p.setAttribute('role','status');
+    p.style.cssText='margin:0;padding:12px 16px;background:#121a2b;color:#fff;text-align:center';
+    p.textContent=skip?'Visits from this browser are not counted.':'Visits from this browser are counted.';
+    document.body.prepend(p);
+  });
+  if(!skip)document.write('<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=SGb8JiaxTwAdnzP55K2TTpH_5NGoZdqa08rNYlOmJgA&amp;cl=ffffff&amp;w=a"><\/script>');
+})();
+</script></div></footer>
 
 </body>
 </html>
